@@ -71,7 +71,7 @@ act as our prefab:
 Created entity 22
 ```
 
-We'll track a bunch of metadata for each entity, including who created it, and a
+We'll track a bunch of metadata for each entity in hard code, including who created it, and a
 non-unique name, `ball-prefab` in our case.
 
 We can now add a property to our prefab to track its descendants, as well as any
@@ -84,7 +84,7 @@ OK
 OK
 ```
 
-Now, we'll need to implement the prelude functionality. To do that, we'll use
+Now, we'll need to implement the prefab functionality. To do that, we'll use
 another component type we pretend to have implemented, `prelude/script`, that
 has a single property holding a script in whatever DSL we end up using.
 
