@@ -87,8 +87,8 @@ Two layers.
 Layer one: transcribe a player command into some canonical representation of
 the command. For example `n` would become `go north`, while `get sword` would become
 `take sword`. `give lantern elf` might become `give the lantern to the elf`, or it
-might be a parsing error. To define these translations, we'll need to expose new
-hard coded commands.
+might be a parsing error. To define these translations, we'll need to expose a new
+hard coded command `translate`.
 
 ```
 > translate "n" to "go north"
@@ -109,7 +109,9 @@ several approaches to address this:
 
  1. Disallow rules that match the same inputs. This requires deep introspection of
     the matching rules: the enforcing code would need to generate `dressed` into the
-    argument of `get` to realize there's the possibility of an overlap.
+    argument of `get` to realize there's the possibility of an overlap. Or at least
+    to run each pattern against all the other patterns, with an intersection of
+    matching inputs for overlapping placeholders.
  1. Set up a priority order between matching rules. The first matching rule wins.
     By default, a newly created rule is inserted into the priority order based on
     the length of the string used to define the matching rule, which is a good
