@@ -2,10 +2,10 @@ It does _not_, strictly speaking, make sense to design a game like this
 using microservices. I'm doing it anyway because I want a K8s playground.
 
 ```
-                                        +----------------+
-                                        |Dedicated client|
-                                        +--------+-------+
-                                                 |
+                                         +----------------+
+                                         |Dedicated client|
+                                         +--------+-------+
+                                                  |
      +-------------+  +---------------+  +--------+-------+
      |HTML frontend|  |Telnet frontend|  |SSH/SSL frontend|
      +-------------+  +---------------+  +----------------+
@@ -30,7 +30,7 @@ using microservices. I'm doing it anyway because I want a K8s playground.
 * **player** connects to the **telnet frontend**
 * The **telnet frontend** asks for a username and password (assume registration happened before)
 * **player** supplies a username and password
-* **telnet frontend** sends a message to **controller**: `POST /v1/login` with data `{"username": "abesto", "password": "correcthorsebatterstaple"}`
+* **telnet frontend** sends a message to **controller**: `POST /v1/login` with data `{"username": "abesto", "password": "correcthorsebatterystaple"}`
 * **controller** calls **auth** to verify the credentials with an identical call.
 * **auth** verifies the credentials using its own private database. If the credentials are not correct, it returns a `401`. In our case the credentials check out, so it returns a `200` with a session token: `{"session": "42"}`
 * **controller** associates the session token with the user and frontend, and returns the session token to the frontend
