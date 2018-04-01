@@ -174,3 +174,11 @@ Alternately, we might limit the power of the command pattern syntax to predefine
 placeholder patterns, and require players to implement alternatives with `translate`
 directives as opposed to the `|` and `?` regex constructs. This is likely preferable
 also to keep the individual patterns simple to write and understand.
+
+## Alternative implementation
+
+The translation layer needs to handle (break) loops between translation rules. If this
+turns out to be too complex, it may be better to instead work with a wholly
+different model: to define many possible alternatives when defining a verb. This provides
+slightly less flexibility, but pays with increased clarity.
+
